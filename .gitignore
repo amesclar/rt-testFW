@@ -9,3 +9,6 @@ fp-info-cache
 fp-lib-table
 rt-testFW-backups*
 test_data
+
+# Python bytecode left by scripts/rules.py
+__pycache__/
