@@ -1,0 +1,14 @@
+---
+# One style for the sketch and for the host-testable modules under src/.
+# LLVM already gives this repository's 2-space indent, attached braces and
+# two-space continuation, so the additions are the rules it would guess wrong.
+Language: Cpp
+BasedOnStyle: LLVM
+Standard: c++11
+ColumnLimit: 80
+IndentWidth: 2
+SortIncludes: Never
+IncludeBlocks: Preserve
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+PointerAlignment: Right

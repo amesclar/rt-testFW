@@ -12,3 +12,6 @@ test_data
 
 # Python bytecode left by scripts/rules.py
 __pycache__/
+
+# Host build output (make host)
+build/
