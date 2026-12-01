@@ -1,0 +1,26 @@
+name: Compile
+
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [master]
+
+jobs:
+  compile:
+    name: compile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The CLI is pinned too: a profile pins the core and the libraries, not the
+      # program that reads it.
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: 1.6.0
+      - name: Compile the sketch at the pinned toolchain
+        run: arduino-cli compile --profile uno .
+      - name: Show what was installed
+        run: |
+          arduino-cli version
+          arduino-cli core list
+          arduino-cli lib list

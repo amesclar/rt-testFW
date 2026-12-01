@@ -201,8 +201,10 @@ copy once that lands.
 
 Run from the repository root:
 
-1. **Build** the sketch for the board: `arduino-cli compile --fqbn arduino:avr:uno .` at the toolchain
-   pin this repository records. No board is attached and none is needed.
+1. **Build** the sketch for the board: `arduino-cli compile --profile uno .` with arduino-cli 1.6.0. The
+   profile in `sketch.yaml` is the only place the versions are written - arduino:avr 1.8.8 and TM1637
+   1.2.0 - and the compile installs exactly those into an empty data directory. No board is attached
+   and none is needed.
 2. **Lint and format-check**, once the lint gate lands: `arduino-lint --compliance strict` over the
    sketch and `clang-format --dry-run --Werror rt-testFW.ino`.
 3. **Test with coverage**: `make test` builds and runs the host tests under `tests/`, and
