@@ -33,7 +33,7 @@ placeholders from `rules.json`; it does not rewrite them.
   `develop` or `master`, not even for a one-line or rules-only change. If you notice uncommitted
   work on either branch, create the branch first and commit there.
 - **Nothing is complete until the required checks pass.** Merge only when every check branch protection
-  requires is green: rules check. Do not use an administrator bypass; if a bypass seems necessary,
+  requires is green: check / rules check. Do not use an administrator bypass; if a bypass seems necessary,
   ask.
 - **Mark the ticket done when the checks pass,** before the merge. Skip a ticket that is already done,
   and do not mark one done when the pull request only partly delivers it — comment why instead. If a check

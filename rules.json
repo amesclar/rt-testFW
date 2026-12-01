@@ -8,7 +8,7 @@
     "tracker": "Jira",
     "trunk": "develop",
     "release_branch": "master",
-    "required_checks": "rules check",
+    "required_checks": "check / rules check",
     "file_size": 400,
     "backend_coverage": 80
   },
