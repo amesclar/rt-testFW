@@ -80,7 +80,11 @@ CycleEvent pollCycle(CycleState &state, uint32_t nowMs) {
     if (state.step + 1 < kStepCount) {
       return startStep(state, static_cast<uint8_t>(state.step + 1), nowMs);
     }
+    // The record names the iteration that just finished, so it is built
+    // before the state moves on to the next one.
     const uint8_t completed = state.iteration;
+    const CycleEvent event =
+        makeEvent(kCycleEventSequenceComplete, state, 0, 0, 0);
     if (completed < kCycleRepeat) {
       state.iteration = static_cast<uint8_t>(completed + 1);
       state.step = 0;
@@ -88,7 +92,7 @@ CycleEvent pollCycle(CycleState &state, uint32_t nowMs) {
     } else {
       state.pendingEnd = true;
     }
-    return makeEvent(kCycleEventSequenceComplete, state, 0, 0, 0);
+    return event;
   }
   return CycleEvent();
 }

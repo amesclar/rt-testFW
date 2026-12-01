@@ -28,6 +28,10 @@ workstation with `make host`:
 - `src/cycle.cpp` — the four-step cycle: durations, output pins, sequence
   identifiers and the five-second waits.
 
+`make test` builds and runs the host tests under `tests/`, and `make coverage`
+enforces the coverage floor the stack profile names over `src/`. Neither needs a
+board.
+
 ## Measuring 12v
 
 ```text
