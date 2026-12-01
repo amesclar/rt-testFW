@@ -1,0 +1,17 @@
+# The rules gate: the check from the ai-rules tag this repository pins, run against this repository's
+# own copy. The rules are this group's, so the gate enforces rules.json and .rules/stack.md here, not
+# the upstream's.
+name: Rules
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: amesclar/ai-rules/.github/workflows/rules-check.yml@v0.1.0
