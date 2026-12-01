@@ -1,0 +1,8 @@
+# Rules arduino-lint reports for this repository that are not defects here.
+#
+# Every waiver is one line: the rule id, then the reason it is waived.
+# scripts/arduino_lint.py runs arduino-lint in specification mode and fails on
+# any reported rule that is not listed below, so this file is the whole set, a
+# new waiver is a one-line diff that a reviewer can weigh, and nothing is
+# suppressed wholesale. A stale waiver is reported, not fatal.
+SD002 No licence file: choosing one belongs to the owner and is tracked as its own ticket, so arduino-lint's warning is expected on every run until then.

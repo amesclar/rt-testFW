@@ -15,3 +15,17 @@ __pycache__/
 
 # Host build output (make host)
 build/
+
+# Arduino build output, when a build is exported or run inside the sketch folder
+*.hex
+*.elf
+*.map
+
+# KiCad autosave, backup and temporary files
+*-backups/
+*.bak
+*.kicad_prl
+
+# The version header generated from VERSION (SCRUM-451). A committed copy would
+# go stale, which is exactly what that ticket's drift test exists to catch.
+src/version.h

@@ -8,6 +8,9 @@ CXX ?= g++
 CXXFLAGS ?= -std=c++11 -Wall -Wextra -Werror
 COVERAGE_FLAGS := --coverage
 
+CLANG_FORMAT ?= clang-format
+FORMAT_SOURCES := rt-testFW.ino $(wildcard src/*.cpp src/*.h tests/*.cpp tests/*.h)
+
 SOURCES := $(wildcard src/*.cpp)
 TEST_SOURCES := $(wildcard tests/*.cpp)
 
@@ -19,7 +22,7 @@ TEST_OBJECTS := $(patsubst src/%.cpp,$(TEST_DIR)/src/%.o,$(SOURCES)) \
                 $(patsubst tests/%.cpp,$(TEST_DIR)/tests/%.o,$(TEST_SOURCES))
 TEST_BINARY := $(TEST_DIR)/run_tests
 
-.PHONY: host test coverage clean
+.PHONY: host test coverage format-check lint tree clean
 
 # Compiles every extracted module on the host, warnings as errors.
 host: $(HOST_OBJECTS)
@@ -48,6 +51,21 @@ coverage:
 	@rm -f $(TEST_OBJECTS:.o=.gcda)
 	@$(MAKE) --no-print-directory test
 	python3 scripts/coverage.py $(TEST_DIR)
+
+# Fails on any line .clang-format would change; CI runs the same command.
+format-check:
+	$(CLANG_FORMAT) --dry-run --Werror $(FORMAT_SOURCES)
+
+# arduino-lint in specification mode, held to the rules .arduino-lint-waivers
+# names, so a rule can only be waived by a line that says why.
+lint:
+	python3 scripts/arduino_lint.py
+
+# Fails if a build artefact or a KiCad backup is tracked. .gitignore keeps them
+# out of the tree; this catches the one that got past it.
+tree:
+	@if git ls-files | grep -nE '(^|/)build/|\.(hex|elf|map|bak)$$|-backups/'; then \
+	  echo "tracked build or backup artefact: see .gitignore" >&2; exit 1; fi
 
 clean:
 	rm -rf build
