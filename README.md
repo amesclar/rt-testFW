@@ -3,6 +3,7 @@
 - [Sailing Regatta Timer - Automated Test Framework](#sailing-regatta-timer---automated-test-framework)
   - [Key Features](#key-features)
   - [Code layout](#code-layout)
+  - [Building](#building)
   - [Measuring 12v](#measuring-12v)
   - [Flow Diagram](#flow-diagram)
   - [Board and Wiring](#board-and-wiring)
@@ -31,6 +32,13 @@ workstation with `make host`:
 `make test` builds and runs the host tests under `tests/`, and `make coverage`
 enforces the coverage floor the stack profile names over `src/`. Neither needs a
 board.
+
+## Building
+
+The toolchain is pinned in `sketch.yaml`. `arduino-cli compile --profile uno .`
+installs exactly those versions into an empty arduino-cli data directory and
+then builds the sketch, with no board attached; CI runs the same command on
+every pull request into `develop` and on `master`.
 
 ## Measuring 12v
 
