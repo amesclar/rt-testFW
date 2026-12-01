@@ -2,6 +2,7 @@
 
 - [Sailing Regatta Timer - Automated Test Framework](#sailing-regatta-timer---automated-test-framework)
   - [Key Features](#key-features)
+  - [Code layout](#code-layout)
   - [Measuring 12v](#measuring-12v)
   - [Flow Diagram](#flow-diagram)
   - [Board and Wiring](#board-and-wiring)
@@ -13,6 +14,19 @@
 - automated routine that exercises sailing regatta timer while monitoring buzzer activation (horn voltage)
 - test board connected to computer that monitors serial port
 - measures and logs horn voltage
+
+## Code layout
+
+`rt-testFW.ino` is the Arduino layer: pins, `millis()`, `analogRead`, the TM1637
+display and the serial port. Everything that is arithmetic or formatting lives
+under `src/`, in files that include no Arduino header and therefore build on a
+workstation with `make host`:
+
+- `src/divider.cpp` — the 12 V divider: ADC sample to volts at the input.
+- `src/mmss.cpp` — the MM:SS value and colon bit the display is given.
+- `src/junit.cpp` — the JUnit XML records the serial log carries.
+- `src/cycle.cpp` — the four-step cycle: durations, output pins, sequence
+  identifiers and the five-second waits.
 
 ## Measuring 12v
 
