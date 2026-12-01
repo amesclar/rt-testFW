@@ -1,0 +1,40 @@
+name: Lint
+
+on:
+  pull_request:
+    branches: [develop, master]
+  push:
+    branches: [master]
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Pinned: the rule set the waivers were written against.
+      - name: Install arduino-lint 1.3.0
+        run: |
+          curl -fsSL -o arduino-lint.tar.gz https://github.com/arduino/arduino-lint/releases/download/1.3.0/arduino-lint_1.3.0_Linux_64bit.tar.gz
+          tar -xzf arduino-lint.tar.gz arduino-lint
+          sudo install arduino-lint /usr/local/bin/
+      - name: arduino-lint in specification mode, held to the waiver file
+        run: make lint
+
+  format:
+    name: format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install clang-format 23.1.5
+        run: pip install clang-format==23.1.5
+      - name: The sketch and src/ and tests/ match .clang-format
+        run: make format-check
+
+  tree:
+    name: tree
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No build artefact or backup is tracked
+        run: make tree

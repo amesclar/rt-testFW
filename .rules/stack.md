@@ -18,8 +18,11 @@ Run from the repository root:
    profile in `sketch.yaml` is the only place the versions are written - arduino:avr 1.8.8 and TM1637
    1.2.0 - and the compile installs exactly those into an empty data directory. No board is attached
    and none is needed.
-2. **Lint and format-check**, once the lint gate lands: `arduino-lint --compliance strict` over the
-   sketch and `clang-format --dry-run --Werror rt-testFW.ino`.
+2. **Lint and format-check**: `make lint` runs arduino-lint 1.3.0 in specification mode over the
+   sketch and fails on any rule `.arduino-lint-waivers` does not name with a reason; `make format-check`
+   runs `clang-format --dry-run --Werror` over the sketch, `src/` and `tests/` at clang-format 23.1.5.
+   Both run in the `Lint` workflow on every pull request into `develop` and `master`, and `make tree`
+   fails there if a build artefact or KiCad backup is tracked.
 3. **Test with coverage**: `make test` builds and runs the host tests under `tests/`, and
    `make coverage` builds them with gcov and fails below the `backend_coverage` floor in `rules.json`.
    The `tests` workflow runs both on every pull request into `develop` and `master`. It covers the
@@ -27,7 +30,7 @@ Run from the repository root:
 4. **Audit** what is pinned: `arduino-cli lib list` against the committed pin, and `pip-audit` for the
    host tooling.
 
-Gates 1 and 3 run today. A change that adds a gate names the exact command it adds, here, in the same
+Gates 1, 2 and 3 run today. A change that adds a gate names the exact command it adds, here, in the same
 pull request.
 
 ## What no workflow can run
