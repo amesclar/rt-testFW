@@ -205,13 +205,14 @@ Run from the repository root:
    pin this repository records. No board is attached and none is needed.
 2. **Lint and format-check**, once the lint gate lands: `arduino-lint --compliance strict` over the
    sketch and `clang-format --dry-run --Werror rt-testFW.ino`.
-3. **Test with coverage**, once the host-testable core lands: `pytest tests/ --cov`, with the
-   `backend_coverage` floor this repository sets. It covers the logic lifted out of the sketch, not the
-   sketch's hardware calls.
+3. **Test with coverage**: `make test` builds and runs the host tests under `tests/`, and
+   `make coverage` builds them with gcov and fails below the `backend_coverage` floor in `rules.json`.
+   The `tests` workflow runs both on every pull request into `develop` and `master`. It covers the
+   modules under `src/`, not the sketch's hardware calls.
 4. **Audit** what is pinned: `arduino-cli lib list` against the committed pin, and `pip-audit` for the
    host tooling.
 
-Only the first runs today. A change that adds a gate names the exact command it adds, here, in the same
+Gates 1 and 3 run today. A change that adds a gate names the exact command it adds, here, in the same
 pull request.
 
 ## What no workflow can run
