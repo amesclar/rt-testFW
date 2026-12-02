@@ -36,9 +36,10 @@ tool the repository pins.
 
 `compile` runs `make version-check` first, so a `src/version.h` that disagrees with `VERSION` fails
 before the build. Branch protection is what makes four of the eight a requirement for a merge:
-`check / rules check`, `compile`, `tests` and `CodeQL`, plus one approving review. The `codeql` job is
-not listed on its own because a failed scan never reports the `CodeQL` verdict, which blocks the merge
-anyway. `lint`, `format` and `tree` are reported and reviewed but not yet required. SCRUM-452 turned
+`check / rules check`, `compile`, `tests` and `CodeQL`, and administrator enforcement is on, so there
+is no bypass for the owner either. An approving review is not required: the repository has a single
+account and GitHub does not allow self-approval. The `codeql` job is not listed on its own because a
+failed scan never reports the `CodeQL` verdict, which blocks the merge anyway. `lint`, `format` and `tree` are reported and reviewed but not yet required. SCRUM-452 turned
 all of this on.
 
 Also useful:

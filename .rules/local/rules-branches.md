@@ -19,13 +19,16 @@ names both branches without saying which is which here, and because branch prote
   merged back into `develop` afterwards (`.rules/core/05-release.md`). It is still a pull request,
   never a push.
 - **Both branches are protected the same way.** `check / rules check`, `compile`, `tests` and `CodeQL`
-  are required, one approving review is required, and force pushes and deletion are blocked. The check
-  names are the ones the workflows produce, and every workflow that reports one of them runs on pull
-  requests into both branches.
-- **The owner can override the protection, and has to be able to.** This repository belongs to a user
-  account, not an organization, and GitHub accepts a bypass list only on organization repositories.
-  With administrator enforcement on, the one-review requirement could never be met: GitHub does not let
-  anyone approve their own pull request, and there is no second account to approve it. So
-  administrator enforcement is off. The required checks still refuse a merge by default, and merging on
-  green is still the rule; what is gone is the guarantee that the owner cannot override it. If a second
-  maintainer ever joins, turn `enforce_admins` back on and name them as the bypass actor.
+  are required, force pushes and deletion are blocked, and administrator enforcement is **on**, so the
+  owner is subject to the protection rather than exempt from it. The check names are the ones the
+  workflows produce, and every workflow that reports one of them runs on pull requests into both
+  branches.
+- **No approving review is required.** GitHub does not let anyone approve their own pull request, and
+  this repository has one account, so a review requirement can never be met. It was tried on
+  2026-12-02 and removed the same day: the only way to keep it was to turn administrator enforcement
+  off, which made the four required checks bypassable — a worse trade than going without a review. The
+  checks are the gate.
+- **Administrator enforcement has one cost, and it is the point.** A merge now also needs the four
+  checks to be *reported*: if Actions stops producing check suites, every pull request sits at
+  "expected" and cannot be merged until it reports again. That is the protection working, and it is
+  not a reason to loosen it.
