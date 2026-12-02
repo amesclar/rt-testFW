@@ -240,6 +240,34 @@ is verified against that document by a person with the hardware. No CI runner ha
 - The audit covers the pinned core, the sketch libraries and the host tooling.
 
 ---
+<!-- from .rules/local/rules-docs.md -->
+
+# Documentation pages
+
+The core docs rule leaves the page list and the front page's size limit to this file. A page that is
+added, renamed or removed is changed here in the same pull request (SCRUM-450).
+
+| Page | What it is |
+| --- | --- |
+| `README.md` | The front page: what the framework is, the wiring summary, build and flash, how to read the stream, the gates and where the docs are. At most 120 lines, links to the detail rather than restating it (SCRUM-447). |
+| `docs/README.md` | The index. It lists every page under `docs/` with one line each. |
+| `docs/product-requirements.md` | The live requirements record. Its section titles are fixed: **Purpose**, **Hardware**, **Voltage measurement**, **Serial contract**, **Cycle timing**, **Non-blocking design**, **Retired and deferred**. A new capability joins the matching section rather than adding one. |
+| `docs/bench-procedure.md` | The hardware-in-the-loop procedure: the checks no workflow can run, each with its pass criteria. |
+| `docs/walkthrough.md` | Dated history of the fixes made to the timer and the framework. It is evidence, not a requirement. |
+| `docs/references.md` | Flashing and serial-port commands for a workstation. |
+
+## Requirements
+
+- The front page is a front page: it says what the project is, shows it, and links to this set. It
+  does not repeat the requirements page.
+- A requirement names the ticket that introduced or changed it, so the record shows why it says what
+  it says.
+- Every relative link and image path resolves, and no page names a file that does not exist.
+- A hardware claim cites one of: the KiCad project (`rt-testFW.kicad_pcb`, `rt-testFW.kicad_sch`),
+  the annotated board photo, or a named bench observation in `docs/bench-procedure.md` or
+  `docs/walkthrough.md`.
+
+---
 <!-- from .rules/local/rules-file-sizes.md -->
 
 # File sizes after SCRUM-448

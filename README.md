@@ -5,6 +5,7 @@
   - [Code layout](#code-layout)
   - [Building](#building)
   - [Measuring 12v](#measuring-12v)
+  - [Documentation](#documentation)
   - [Flow Diagram](#flow-diagram)
   - [Board and Wiring](#board-and-wiring)
     - [Schematic](#schematic)
@@ -51,6 +52,14 @@ R2 = 5k1
 
 Ratio: 2:1 (divides voltage by 3)
 Output at 12V input: 4V
+
+## Documentation
+
+The detail lives in [`docs/`](docs/README.md): the live
+[requirements](docs/product-requirements.md), the
+[bench procedure](docs/bench-procedure.md) no workflow can run, the
+[walkthrough](docs/walkthrough.md) of the fixes so far, and the
+[flashing references](docs/references.md).
 
 ## Flow Diagram
 
