@@ -1,0 +1,10 @@
+# Actions only. Nothing else in this tree is a manifest Dependabot reads: the core and the libraries are
+# pinned in sketch.yaml, which no ecosystem covers, and clang-format is pinned inline in lint.yml, so
+# those bumps are made by hand. Why this is the whole file is in docs/security.md.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
