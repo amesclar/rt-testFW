@@ -9,7 +9,9 @@ request.
 ## Tickets and branches
 
 - Every change has a Jira ticket in `SCRUM`. If it has none, create one before the branch.
-- Branch from an up-to-date `develop`, named for the ticket: `SCRUM-123/short-description`.
+- Branch from an up-to-date `develop`, named for the ticket: `feature/SCRUM-123-<description>` for a
+  new capability and `fix/SCRUM-123-<description>` for a correction, which is the form
+  `.rules/core/01-git.md` states. A patch cut straight from `master` uses the `fix/` form too.
 - Never commit to `develop` or `master`; every change goes through a pull request into `develop`.
 - Commits: `SCRUM-123: what changed`, with an optional body that says why.
 - Pull requests: title `[SCRUM-123] what changed`, base `develop`.
