@@ -322,10 +322,10 @@ names both branches without saying which is which here, and because branch prote
 - **`master` moves only at a release.** Release notes and the `VERSION` bump land on `develop` first,
   then that state is merged into `master` through a pull request and tagged there. No feature, fix,
   documentation or rules change is merged into `master` between releases.
-- **It is behind today.** `master` sits at `c3bfe15` (2025-09-09) and `develop` has moved on by 86
-  files since, so `master` is the last released state and nobody should expect it to match `develop`.
-  The first release after SCRUM-452 is what brings it forward; bringing it up is a release, not a
-  branch-protection change.
+- **It was behind, and 0.1.0 brought it forward.** `master` sat at `c3bfe15` (2025-09-09) until the
+  0.1.0 release merged `develop` into it on 2026-12-02 (SCRUM-454). Since then `master` holds the
+  released state and `develop` moves ahead of it again, so nobody should expect the two to match
+  between releases; bringing it up is a release, not a branch-protection change.
 - **The security-fix exception still applies.** A fix that must ship before the next release is cut
   from `master` as `fix/SCRUM-123-<description>`, merged into `master` through a pull request, and
   merged back into `develop` afterwards (`.rules/core/05-release.md`). It is still a pull request,
@@ -363,6 +363,7 @@ added, renamed or removed is changed here in the same pull request (SCRUM-450).
 | `docs/references.md` | Flashing and serial-port commands for a workstation. |
 | `docs/security.md` | The scanning and protection record: what runs, what was enabled before it, the day that was checked, and the gaps. |
 | `docs/releases/0.1.0.md` | The release notes, one page per released version named for it: features, fixes, performance and rules, the artefact and the pins that rebuild it, and which parts CI verifies against which the bench procedure does (SCRUM-454). |
+| `docs/releases/0.1.1.md` | The patch notes for 0.1.1: the branch-pages correction 0.1.0 could not carry, the artefact and pins unchanged, and what CI proves against what the bench proves (SCRUM-505). |
 
 ## Requirements
 
