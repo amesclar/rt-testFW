@@ -20,8 +20,9 @@ request.
 
 ## Before you push
 
-These are the six checks a pull request reports. Run the same commands locally; each needs the tool
-the repository pins.
+These are the eight checks a pull request reports; the `codeql` job and the `CodeQL` verdict it
+uploads share one row because they are one workflow. Run the same commands locally; each needs the
+tool the repository pins.
 
 | Check | Run locally | What it does |
 | --- | --- | --- |
@@ -31,10 +32,14 @@ the repository pins.
 | `tree` | `make tree` | no build artefact or KiCad backup is tracked |
 | `tests` | `make test` and `make coverage` | the host tests, then the 80% floor over `src/` |
 | `check / rules check` | `python3 scripts/rules.py check` | the pinned rules, against `.rules/` and `rules.json` |
+| `codeql`, reported as `CodeQL` | `make build` inside the CodeQL wrapper | the `c-cpp` scan in `.github/workflows/scan.yml`; the analysis is the `CodeQL` check |
 
 `compile` runs `make version-check` first, so a `src/version.h` that disagrees with `VERSION` fails
-before the build. Branch protection is what makes the six a requirement for a merge; SCRUM-452 is
-the ticket that turns it on.
+before the build. Branch protection is what makes four of the eight a requirement for a merge:
+`check / rules check`, `compile`, `tests` and `CodeQL`, plus one approving review. The `codeql` job is
+not listed on its own because a failed scan never reports the `CodeQL` verdict, which blocks the merge
+anyway. `lint`, `format` and `tree` are reported and reviewed but not yet required. SCRUM-452 turned
+all of this on.
 
 Also useful:
 
