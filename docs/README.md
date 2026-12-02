@@ -1,0 +1,15 @@
+# Documentation
+
+The detail the front page points at. Every page here is linked from this index, and every link and
+image path resolves.
+
+| Page | What it is |
+| --- | --- |
+| [product-requirements.md](product-requirements.md) | The live requirements record: purpose, hardware, voltage measurement, serial contract, cycle timing and the non-blocking constraint. A capability that arrives, changes or leaves is recorded here with its ticket. |
+| [bench-procedure.md](bench-procedure.md) | The hardware-in-the-loop procedure no workflow can run: wiring, flashing, the 5 V and 9 V divider checks, and the pass criteria for each sequence. |
+| [walkthrough.md](walkthrough.md) | A dated record of the fixes made to the timer and to this framework, with the observations behind them. History, not a requirement. |
+| [references.md](references.md) | Commands for flashing from the command line and for serial-port permissions on Linux. |
+
+The requirements are the source of truth. Where a walkthrough entry and the requirements disagree,
+the requirements page wins; where a walkthrough entry records a measurement, the bench procedure
+cites it.

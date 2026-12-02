@@ -3,9 +3,9 @@
 
 namespace {
 
-// walkthrough.md records the two stimulus points: 5 V arrives at an A0 raw near
-// 344 and 9 V at 617-620, with R1 = 10k and R2 = 5k1 dividing the input by
-// three into the ADC's 0-5 V range.
+// docs/walkthrough.md records the two stimulus points: 5 V arrives at an A0
+// raw near 344 and 9 V at 617-620, with R1 = 10k and R2 = 5k1 dividing the
+// input by three into the ADC's 0-5 V range.
 void dividerMatchesTheWalkthroughStimulusPoints() {
   CHECK_NEAR(5.0, rt::inputVolts(344), 0.06);
   CHECK_NEAR(1.68, rt::sensorVolts(344), 0.01);
