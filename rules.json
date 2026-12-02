@@ -1,7 +1,7 @@
 {
   "$comment": "The state of this repository's copy of the AI tool rules; see .rules/local/rules-toolchain.md.",
   "upstream": "https://github.com/amesclar/ai-rules",
-  "ref": "v0.1.0",
+  "ref": "v0.2.1",
   "stack": "arduino-uno",
   "params": {
     "project_key": "SCRUM",

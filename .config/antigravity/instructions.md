@@ -1,5 +1,5 @@
 <!-- GENERATED FILE. Do not edit by hand. -->
-<!-- Source of truth: the .rules/ layers (core at https://github.com/amesclar/ai-rules v0.1.0, stack arduino-uno, then group and local).
+<!-- Source of truth: the .rules/ layers (core at https://github.com/amesclar/ai-rules v0.2.1, stack arduino-uno, then group and local).
      Change a rule there, then run: python scripts/rules.py render -->
 
 # Project rules for AI coding tools
@@ -84,11 +84,13 @@ The policy here is stack-blind. Which command runs is the stack profile's busine
 - **Fix findings; do not hide them.** Never make a check pass by disabling it, lowering a coverage
   threshold or adding a blanket suppression. A suppression needs a one-line reason next to it, in the
   code or the config.
-- **Coverage thresholds ratchet up.** Each gate sits at the measured baseline rounded down, so it fails
-  on a drop instead of tolerating one: `80` for the backend gate and
-  `85` for the frontend gate. Raise a threshold with the release in which the baseline
-  rises above it; lower one only with a linked ticket that states why, and record the new numbers in
-  that release's notes.
+- **Coverage thresholds ratchet up.** Each coverage gate a profile declares in its `coverage-gates`
+  line sits at that gate's measured baseline rounded down, so it fails on a drop instead of tolerating
+  one. The threshold is that gate's own parameter in `rules.json` — `backend_coverage` for a declared
+  backend gate, `frontend_coverage` for a declared frontend gate — and a copy sets only the gates it
+  has: no frontend gate, no `frontend_coverage`, and no sentence here claiming one. Raise a threshold
+  with the release in which the baseline rises above it; lower one only with a linked ticket that
+  states why, and record the new numbers in that release's notes.
 - **One source, generated files.** A value that appears in more than one file is generated from one
   source, and a test fails when a generated file drifts. Do not edit a generated file by hand; change the
   source and regenerate.
@@ -186,61 +188,80 @@ CI gates the release, the review produces tickets.
 <!-- from .rules/stack.md (arduino-uno) -->
 
 <!-- profile: arduino-uno -->
-# Stack profile: arduino-uno
+<!-- coverage-gates: backend -->
+# Stack profile: Arduino Uno
 
-One Arduino Uno sketch (`rt-testFW.ino`) that pulses the four timer buttons, measures the 12 V divider on
-A0 and emits JUnit XML on serial, plus the KiCad project that documents the board it runs on. The stack
-is C++ for AVR, compiled by `arduino-cli`.
-
-The AI rules upstream ships python-fastapi, node-react, python-react and generic; none of them describes
-an embedded sketch, so this profile is hand-written here, starting from `profiles/generic.md` and filling
-in the commands that gate actually has. It is proposed upstream separately, and replaced by the upstream
-copy once that lands.
+Supplies the commands the stack-blind rules leave to "your gates", for a repository whose artifact is one
+Arduino sketch for the Uno: a single `.ino` at the repository root, the logic it calls in modules under
+`src/`, and a core and libraries the project pins. Every gate below runs on a runner with no board
+attached, which is the point of the split.
 
 ## Gates
 
-Run from the repository root:
+A copy names the commands in its own `Makefile`; this profile fixes what each gate is, and that none of
+them needs hardware.
 
-1. **Build** the sketch for the board: `make build` regenerates `src/version.h` from `VERSION`, then runs
-   `arduino-cli compile --profile uno .` with arduino-cli 1.6.0. `VERSION` is the only place the product
-   version is written and the profile in `sketch.yaml` the only place the toolchain's is - arduino:avr
-   1.8.8 and TM1637 1.2.0 - and the compile installs exactly those into an empty data directory. CI runs
-   `make version-check` first: it fails if `VERSION` is not plain semver, if a `src/version.h` left in the
-   tree disagrees with it, or if the generator stops being reproducible. No board is attached and none is
-   needed.
-2. **Lint and format-check**: `make lint` runs arduino-lint 1.3.0 in specification mode over the
-   sketch and fails on any rule `.arduino-lint-waivers` does not name with a reason; `make format-check`
-   runs `clang-format --dry-run --Werror` over the sketch, `src/` and `tests/` at clang-format 23.1.5.
-   Both run in the `Lint` workflow on every pull request into `develop` and `master`, and `make tree`
-   fails there if a build artefact or KiCad backup is tracked.
-3. **Test with coverage**: `make test` builds and runs the host tests under `tests/`, and
-   `make coverage` builds them with gcov and fails below the `backend_coverage` floor in `rules.json`.
-   The `tests` workflow runs both on every pull request into `develop` and `master`. It covers the
-   modules under `src/`, not the sketch's hardware calls.
-4. **Audit** what is pinned: `arduino-cli lib list` against the committed pin, and `pip-audit` for the
-   host tooling.
+```bash
+make build          # regenerate the version header, then compile the sketch at the pin
+make lint           # arduino-lint in specification mode
+make format-check   # clang-format --dry-run --Werror over the sketch, src/ and tests/
+make tree           # no build artefact or editor backup is tracked
+make test           # the host tests
+make coverage       # the host tests with gcov, floor from rules.json
+```
 
-Gates 1, 2 and 3 run today. A change that adds a gate names the exact command it adds, here, in the same
-pull request.
+1. **Build**, at a pin. `arduino-cli compile --profile <board> .` against the core and the libraries the
+   project pins, installed into an empty data directory for that compile. One `sketch.yaml` profile is
+   the only place the toolchain versions are written, and CI compiles at it and nothing newer: a copy
+   that builds with whatever the runner happens to have is not running this gate. Where the sketch
+   prints a version, it comes from a `VERSION` file through a generated header, and the check fails when
+   the two disagree.
+2. **Lint and format-check.** `arduino-lint` in specification mode over the sketch, and
+   `clang-format --dry-run --Werror` over the sketch, `src/` and `tests/`. A lint waiver is a line with a
+   reason in `.arduino-lint-waivers`; anything else fails. A generated file is left out of the format
+   targets rather than formatted, because it is not edited by hand.
+3. **Test with coverage.** The host suite over the modules under `src/`, built by the workstation
+   toolchain, and gcov over those modules with the floor from `backend_coverage` in `rules.json`. That
+   suite is this profile's backend gate; no frontend gate is declared, because a sketch has no front end.
+4. **Audit the pins,** because a sketch has no lockfile. `arduino-cli lib list` and the compile at the pin
+   show what is installed, and a bump is a diff in `sketch.yaml` reviewed like any other; host tooling
+   pinned in `requirements.txt` is audited with `pip-audit -r requirements.txt`. A copy that keeps neither
+   has nothing to audit and says so, rather than adding a scanner for an ecosystem it does not use.
 
-## What no workflow can run
-
-Flashing the board, the relay and SUT wiring, the button-pulse timings and the 12 V divider measurements
-are a bench procedure: `docs/bench-procedure.md`. A change that alters observable behaviour on the target
-is verified against that document by a person with the hardware. No CI runner has an Uno attached.
+Run every command CI runs before you push.
 
 ## Tests
 
-- Host tests live beside the extracted logic under `tests/`, and run with the system Python and pytest.
-- A test never needs an Uno, a serial port or a relay: the hardware-facing code stays a thin layer over
-  logic the host can call directly.
-- Anything only the board can show belongs in `docs/bench-procedure.md`, never in a test that pretends.
+- `loop()` reads pins, so the sketch itself is not testable on the host. Keep the logic it calls in
+  modules under `src/` that include no Arduino header, and let the sketch be a thin layer over them.
+- A test never needs a board, a serial port or a relay. Anything that would is not a host test.
+- The suite covers `src/`. A test that reaches hardware, or that asserts a mock of it, proves nothing.
+
+## What no workflow can run
+
+Flashing, the wiring, the button pulse timings and the measurements on an analogue input are a bench
+procedure: a document with a pass criterion per check, followed by a person. It is not a gate, and no
+workflow on a runner with no board attached can be one.
+
+- A change that alters what the board does is verified against that procedure before it is merged, and
+  the pull request says who ran it and what they saw.
+- A repository with no such document has an untested half: write it before claiming the change is done.
+- A photograph or a trace taken at the bench is evidence for one observation, cited from the procedure,
+  and is not a requirement.
+
+## Sizes and layout
+
+- Arduino builds one sketch per project, so the `.ino` is the entry point by definition: the `file_size`
+  mark in `rules.json` applies to the modules under `src/`, and the sketch stays a thin layer calling
+  them.
+- A module that grows past the mark is split like any other source file; the sketch is not the place to
+  put the logic back.
 
 ## Dependencies
 
-- The AVR core and every sketch library are pinned, and CI compiles at that pin and nothing newer.
+- The core and every sketch library are pinned, and the compile installs exactly those.
 - Host tooling is pinned in `requirements.txt`, installed by it, and never edited by hand.
-- The audit covers the pinned core, the sketch libraries and the host tooling.
+- A library bump is its own pull request, with the compile output that proves the sketch still builds.
 
 ---
 <!-- from .rules/local/rules-assets.md -->
