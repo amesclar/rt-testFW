@@ -362,6 +362,7 @@ added, renamed or removed is changed here in the same pull request (SCRUM-450).
 | `docs/walkthrough.md` | Dated history of the fixes made to the timer and the framework. It is evidence, not a requirement. |
 | `docs/references.md` | Flashing and serial-port commands for a workstation. |
 | `docs/security.md` | The scanning and protection record: what runs, what was enabled before it, the day that was checked, and the gaps. |
+| `docs/releases/0.1.0.md` | The release notes, one page per released version named for it: features, fixes, performance and rules, the artefact and the pins that rebuild it, and which parts CI verifies against which the bench procedure does (SCRUM-454). |
 
 ## Requirements
 

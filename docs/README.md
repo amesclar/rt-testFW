@@ -10,6 +10,7 @@ image path resolves.
 | [walkthrough.md](walkthrough.md) | A dated record of the fixes made to the timer and to this framework, with the observations behind them. History, not a requirement. |
 | [references.md](references.md) | Commands for flashing from the command line and for serial-port permissions on Linux. |
 | [security.md](security.md) | What scans this repository, what was already enabled before it did, what is deliberately not covered, and the gaps that are open today. |
+| [releases/0.1.0.md](releases/0.1.0.md) | Release notes for 0.1.0: the artefact and the pins that rebuild it, what CI proves against what the bench proves, and the known gaps. |
 
 The requirements are the source of truth. Where a walkthrough entry and the requirements disagree,
 the requirements page wins; where a walkthrough entry records a measurement, the bench procedure
