@@ -58,6 +58,8 @@ open one. The ticket is the review that reads the queue, once a quarter, in
 
 - The hardware: flashing, the button pulses, the relay and the divider measurements are a bench
   procedure ([bench-procedure.md](bench-procedure.md)), not a scan.
-- Branch protection: as of 2026-12-02 neither `develop` nor `master` has a ruleset or required status
-  check, so none of the checks above can block a merge yet. SCRUM-452 is the ticket that turns them on;
-  until it lands, the gates are a convention and a review, not an enforcement.
+- Branch protection: since 2026-12-02 both `develop` and `master` require the `check / rules check`
+  status check and enforce it for administrators, so a pull request whose rules check is red cannot be
+  merged and a direct push is refused; force pushes and branch deletion are blocked as well. The
+  compile, tests and CodeQL gates are not required yet, and whether `master` stays the release branch
+  is still open. SCRUM-452 covers both; until they land, those gates are a convention and a review.
