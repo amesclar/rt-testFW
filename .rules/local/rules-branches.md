@@ -19,9 +19,13 @@ names both branches without saying which is which here, and because branch prote
   merged back into `develop` afterwards (`.rules/core/05-release.md`). It is still a pull request,
   never a push.
 - **Both branches are protected the same way.** `check / rules check`, `compile`, `tests` and `CodeQL`
-  are required, one approving review is required, administrators are held to the checks, and force
-  pushes and deletion are blocked. The check names are the ones the workflows produce, and every
-  workflow that reports one of them runs on pull requests into both branches.
-- **The owner is a bypass actor for the review requirement only.** A single-maintainer repository
-  cannot approve its own pull request, so the owner may merge without the approval. The check
-  requirements have no bypass: a red required check blocks the merge for the owner too.
+  are required, one approving review is required, and force pushes and deletion are blocked. The check
+  names are the ones the workflows produce, and every workflow that reports one of them runs on pull
+  requests into both branches.
+- **The owner can override the protection, and has to be able to.** This repository belongs to a user
+  account, not an organization, and GitHub accepts a bypass list only on organization repositories.
+  With administrator enforcement on, the one-review requirement could never be met: GitHub does not let
+  anyone approve their own pull request, and there is no second account to approve it. So
+  administrator enforcement is off. The required checks still refuse a merge by default, and merging on
+  green is still the rule; what is gone is the guarantee that the owner cannot override it. If a second
+  maintainer ever joins, turn `enforce_admins` back on and name them as the bypass actor.

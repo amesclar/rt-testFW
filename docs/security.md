@@ -59,9 +59,11 @@ open one. The ticket is the review that reads the queue, once a quarter, in
 - The hardware: flashing, the button pulses, the relay and the divider measurements are a bench
   procedure ([bench-procedure.md](bench-procedure.md)), not a scan.
 - Branch protection: since 2026-12-02 both `develop` and `master` require four status checks —
-  `check / rules check`, `compile`, `tests` and `CodeQL` — and one approving review, hold administrators
-  to the checks, and block force pushes and branch deletion. A pull request whose rules check is red
-  cannot be merged, and a direct push is refused. The owner is a bypass actor for the review
-  requirement only, because a single maintainer cannot approve their own pull request; the checks have
-  no bypass. `master` stays as the release branch and moves only at a release; that decision is in
+  `check / rules check`, `compile`, `tests` and `CodeQL` — and one approving review, and block force
+  pushes and branch deletion. A pull request whose rules check is red cannot be merged, and a direct
+  push is refused. Administrator enforcement is off: a user-owned repository cannot carry a review
+  bypass list, so with it on the single maintainer could never meet the review requirement. The cost is
+  stated plainly — the owner can override the protection by choosing to, so GitHub enforces the checks
+  by default and the merge-on-green rule enforces them always. `master` stays as the release branch and
+  moves only at a release; that decision is in
   [`.rules/local/rules-branches.md`](../.rules/local/rules-branches.md) (SCRUM-452).
