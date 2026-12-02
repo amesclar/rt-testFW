@@ -9,6 +9,10 @@ installed to run.
 - **Source repository:** https://github.com/amesclar/tcx-utilities, path `scripts/rules.py`
 - **Commit copied from:** `7ed90e59cff28b3d9221b38f050c843f0edb9611`
 - **Its own upstream:** `ai-rules`, pinned by `ref` in `rules.json`
+- **The gate runs from that same tag.** `.github/workflows/rules.yml` calls
+  `amesclar/ai-rules/.github/workflows/rules-check.yml` at the tag in `rules.json`, so the check and the
+  rules it enforces come from one upstream release. A change to `ref` moves both in the same pull request
+  (SCRUM-507).
 
 ## Never edit this file here
 
