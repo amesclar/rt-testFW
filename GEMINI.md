@@ -33,7 +33,7 @@ placeholders from `rules.json`; it does not rewrite them.
   `develop` or `master`, not even for a one-line or rules-only change. If you notice uncommitted
   work on either branch, create the branch first and commit there.
 - **Nothing is complete until the required checks pass.** Merge only when every check branch protection
-  requires is green: check / rules check. Do not use an administrator bypass; if a bypass seems necessary,
+  requires is green: check / rules check, compile, tests and CodeQL. Do not use an administrator bypass; if a bypass seems necessary,
   ask.
 - **Mark the ticket done when the checks pass,** before the merge. Skip a ticket that is already done,
   and do not mark one done when the pull request only partly delivers it — comment why instead. If a check
@@ -285,6 +285,37 @@ debug photograph that stays.
   or a screenshot stays a PNG.
 - A new image over the limit is downscaled before it is committed; if it cannot be, the reason goes
   in this file with the asset's row.
+
+---
+<!-- from .rules/local/rules-branches.md -->
+
+# `develop`, `master`, and what each one is for
+
+The decision SCRUM-452 asked for, taken on 2026-12-02. It is written down because the core git rule
+names both branches without saying which is which here, and because branch protection now enforces it.
+
+- **`develop` is the trunk.** It is the default branch, every branch is cut from it, and every pull
+  request is merged back into it. Nothing deploys from it (`.rules/core/05-release.md`).
+- **`master` stays, as the release branch.** It is not deleted: the core git rule forbids deleting
+  either branch, and a release needs a branch that is not the working trunk to tag from.
+- **`master` moves only at a release.** Release notes and the `VERSION` bump land on `develop` first,
+  then that state is merged into `master` through a pull request and tagged there. No feature, fix,
+  documentation or rules change is merged into `master` between releases.
+- **It is behind today.** `master` sits at `c3bfe15` (2025-09-09) and `develop` has moved on by 86
+  files since, so `master` is the last released state and nobody should expect it to match `develop`.
+  The first release after SCRUM-452 is what brings it forward; bringing it up is a release, not a
+  branch-protection change.
+- **The security-fix exception still applies.** A fix that must ship before the next release is cut
+  from `master` as `fix/SCRUM-123-<description>`, merged into `master` through a pull request, and
+  merged back into `develop` afterwards (`.rules/core/05-release.md`). It is still a pull request,
+  never a push.
+- **Both branches are protected the same way.** `check / rules check`, `compile`, `tests` and `CodeQL`
+  are required, one approving review is required, administrators are held to the checks, and force
+  pushes and deletion are blocked. The check names are the ones the workflows produce, and every
+  workflow that reports one of them runs on pull requests into both branches.
+- **The owner is a bypass actor for the review requirement only.** A single-maintainer repository
+  cannot approve its own pull request, so the owner may merge without the approval. The check
+  requirements have no bypass: a red required check blocks the merge for the owner too.
 
 ---
 <!-- from .rules/local/rules-docs.md -->
