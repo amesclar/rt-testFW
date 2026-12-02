@@ -9,6 +9,7 @@ image path resolves.
 | [bench-procedure.md](bench-procedure.md) | The hardware-in-the-loop procedure no workflow can run: wiring, flashing, the 5 V and 9 V divider checks, and the pass criteria for each sequence. |
 | [walkthrough.md](walkthrough.md) | A dated record of the fixes made to the timer and to this framework, with the observations behind them. History, not a requirement. |
 | [references.md](references.md) | Commands for flashing from the command line and for serial-port permissions on Linux. |
+| [security.md](security.md) | What scans this repository, what was already enabled before it did, what is deliberately not covered, and the gaps that are open today. |
 
 The requirements are the source of truth. Where a walkthrough entry and the requirements disagree,
 the requirements page wins; where a walkthrough entry records a measurement, the bench procedure

@@ -55,7 +55,7 @@ initiator, or send `s`, to start a cycle, and `d` to toggle raw A0 samples. A cy
 `<testsuite name="RegattaTimerAutomatedTest">`, and the records are the lines that begin with `<`:
 
 ```xml
-<testcase classname="TestStart" testsequence="1" iteration="1" elapsed="0" type="Start" duration="60"/>
+<testcase classname="TestStart" testsequence="1" iteration="1" elapsed="1" type="Start" duration="60"/>
 ```
 
 Every record and field is in the
@@ -80,7 +80,8 @@ run. The state machine is `src/cycle.cpp`.
 | `make tree` | no build artefact or KiCad backup is tracked |
 
 CI runs them as `compile`, `lint`, `format`, `tree`, `tests` and the rules check on every pull request
-into `develop` and on `master`. The stack profile names the same commands:
+into `develop` and on `master`, and CodeQL analyses the sketch and `src/` for code scanning, recorded in
+[docs/security.md](docs/security.md). The stack profile names the same commands:
 [.rules/stack.md](.rules/stack.md).
 
 ## Bench
@@ -98,6 +99,6 @@ Flashing, the 5 V and 9 V divider checks and the pass criteria for each sequence
 
 ## Documentation
 
-[docs/README.md](docs/README.md) indexes the requirements, the bench procedure, the walkthrough and
-the references. How to contribute, the gates and the licence are in
+[docs/README.md](docs/README.md) indexes the requirements, the bench procedure, the walkthrough, the
+references and the security record. How to contribute, the gates and the licence are in
 [CONTRIBUTING.md](CONTRIBUTING.md); the repository is MIT-licensed.

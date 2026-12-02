@@ -11,6 +11,7 @@ added, renamed or removed is changed here in the same pull request (SCRUM-450).
 | `docs/bench-procedure.md` | The hardware-in-the-loop procedure: the checks no workflow can run, each with its pass criteria. |
 | `docs/walkthrough.md` | Dated history of the fixes made to the timer and the framework. It is evidence, not a requirement. |
 | `docs/references.md` | Flashing and serial-port commands for a workstation. |
+| `docs/security.md` | The scanning and protection record: what runs, what was enabled before it, the day that was checked, and the gaps. |
 
 ## Requirements
 
