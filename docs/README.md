@@ -11,6 +11,7 @@ image path resolves.
 | [references.md](references.md) | Commands for flashing from the command line and for serial-port permissions on Linux. |
 | [security.md](security.md) | What scans this repository, what was already enabled before it did, what is deliberately not covered, and the gaps that are open today. |
 | [releases/0.1.0.md](releases/0.1.0.md) | Release notes for 0.1.0: the artefact and the pins that rebuild it, what CI proves against what the bench proves, and the known gaps. |
+| [releases/0.1.1.md](releases/0.1.1.md) | Release notes for 0.1.1: the patch that puts the corrected branch-pages wording in a tag, with the artefact and the pins unchanged from 0.1.0. |
 
 The requirements are the source of truth. Where a walkthrough entry and the requirements disagree,
 the requirements page wins; where a walkthrough entry records a measurement, the bench procedure
