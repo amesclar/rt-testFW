@@ -201,10 +201,13 @@ copy once that lands.
 
 Run from the repository root:
 
-1. **Build** the sketch for the board: `arduino-cli compile --profile uno .` with arduino-cli 1.6.0. The
-   profile in `sketch.yaml` is the only place the versions are written - arduino:avr 1.8.8 and TM1637
-   1.2.0 - and the compile installs exactly those into an empty data directory. No board is attached
-   and none is needed.
+1. **Build** the sketch for the board: `make build` regenerates `src/version.h` from `VERSION`, then runs
+   `arduino-cli compile --profile uno .` with arduino-cli 1.6.0. `VERSION` is the only place the product
+   version is written and the profile in `sketch.yaml` the only place the toolchain's is - arduino:avr
+   1.8.8 and TM1637 1.2.0 - and the compile installs exactly those into an empty data directory. CI runs
+   `make version-check` first: it fails if `VERSION` is not plain semver, if a `src/version.h` left in the
+   tree disagrees with it, or if the generator stops being reproducible. No board is attached and none is
+   needed.
 2. **Lint and format-check**: `make lint` runs arduino-lint 1.3.0 in specification mode over the
    sketch and fails on any rule `.arduino-lint-waivers` does not name with a reason; `make format-check`
    runs `clang-format --dry-run --Werror` over the sketch, `src/` and `tests/` at clang-format 23.1.5.

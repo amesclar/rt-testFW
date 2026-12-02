@@ -17,8 +17,12 @@ jobs:
       - uses: arduino/setup-arduino-cli@v2
         with:
           version: 1.6.0
-      - name: Compile the sketch at the pinned toolchain
-        run: arduino-cli compile --profile uno .
+      # A src/version.h left in the tree must agree with VERSION; the next step
+      # then regenerates it, so the banner always carries VERSION.
+      - name: Check VERSION against the generated header
+        run: make version-check
+      - name: Build the sketch at the pinned toolchain
+        run: make build
       - name: Show what was installed
         run: |
           arduino-cli version

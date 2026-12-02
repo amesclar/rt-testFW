@@ -33,8 +33,11 @@ arduino-cli 1.6.0 installs exactly those into an empty data directory and builds
 board attached.
 
 ```bash
-arduino-cli compile --profile uno .
+make build
 ```
+
+`make build` writes `src/version.h` from `VERSION` and then compiles the sketch. `VERSION` is the only
+place the version is written; the startup banner prints it, and CI fails when the two disagree.
 
 ## Flash
 
@@ -69,7 +72,8 @@ run. The state machine is `src/cycle.cpp`.
 
 | Command | What it enforces |
 | --- | --- |
-| `arduino-cli compile --profile uno .` | the sketch builds at the pinned core and libraries |
+| `make build` | regenerates `src/version.h` from `VERSION`, then builds at the pinned core and libraries |
+| `make version-check` | `VERSION` is semver, the header agrees with it, the generator is reproducible |
 | `make lint` | arduino-lint 1.3.0 in specification mode, every waiver named with a reason |
 | `make format-check` | clang-format 23.1.5 over the sketch, `src/` and `tests/` |
 | `make test`, `make coverage` | the host tests, and the 80% coverage floor over `src/` |

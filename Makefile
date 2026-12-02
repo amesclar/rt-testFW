@@ -9,7 +9,10 @@ CXXFLAGS ?= -std=c++11 -Wall -Wextra -Werror
 COVERAGE_FLAGS := --coverage
 
 CLANG_FORMAT ?= clang-format
-FORMAT_SOURCES := rt-testFW.ino $(wildcard src/*.cpp src/*.h tests/*.cpp tests/*.h)
+ARDUINO_CLI ?= arduino-cli
+# src/version.h is generated, so it is not a formatting input.
+FORMAT_SOURCES := rt-testFW.ino \
+                  $(filter-out src/version.h,$(wildcard src/*.cpp src/*.h tests/*.cpp tests/*.h))
 
 SOURCES := $(wildcard src/*.cpp)
 TEST_SOURCES := $(wildcard tests/*.cpp)
@@ -22,7 +25,7 @@ TEST_OBJECTS := $(patsubst src/%.cpp,$(TEST_DIR)/src/%.o,$(SOURCES)) \
                 $(patsubst tests/%.cpp,$(TEST_DIR)/tests/%.o,$(TEST_SOURCES))
 TEST_BINARY := $(TEST_DIR)/run_tests
 
-.PHONY: host test coverage format-check lint tree clean
+.PHONY: host test coverage format-check lint tree version version-check build clean
 
 # Compiles every extracted module on the host, warnings as errors.
 host: $(HOST_OBJECTS)
@@ -60,6 +63,22 @@ format-check:
 # names, so a rule can only be waived by a line that says why.
 lint:
 	python3 scripts/arduino_lint.py
+
+# Writes src/version.h from VERSION. The header is gitignored: CI and the bench
+# both generate it rather than trusting a committed copy.
+version:
+	python3 scripts/version.py
+
+# Fails when VERSION is not semver, when a src/version.h left in the tree
+# disagrees with it, or when the generator stops being reproducible. CI runs
+# this before it builds.
+version-check:
+	python3 scripts/version.py --verify
+
+# The build gate: the header is generated from VERSION, then the sketch is
+# compiled at the toolchain sketch.yaml pins.
+build: version
+	$(ARDUINO_CLI) compile --profile uno .
 
 # Fails if a build artefact or a KiCad backup is tracked. .gitignore keeps them
 # out of the tree; this catches the one that got past it.
