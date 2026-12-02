@@ -3,6 +3,10 @@
 The core docs rule leaves the page list and the front page's size limit to this file. A page that is
 added, renamed or removed is changed here in the same pull request (SCRUM-450).
 
+This paragraph exists so the generated targets drift: it is in this source and in none of them, so
+`check / rules check` must fail on this branch. The pull request is the SCRUM-452 blocking probe and
+is closed unmerged.
+
 | Page | What it is |
 | --- | --- |
 | `README.md` | The front page: what the framework is, the wiring summary, build and flash, how to read the stream, the gates and where the docs are. At most 120 lines, links to the detail rather than restating it (SCRUM-447). |
