@@ -11,7 +11,7 @@ jobs:
     name: compile
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # The CLI is pinned too: a profile pins the core and the libraries, not the
       # program that reads it.
       - uses: arduino/setup-arduino-cli@v2

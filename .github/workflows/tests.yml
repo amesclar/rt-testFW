@@ -9,7 +9,7 @@ jobs:
     name: tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build the extracted modules on the host
         run: make host
       - name: Run the host tests
