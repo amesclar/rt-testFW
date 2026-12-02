@@ -13,3 +13,6 @@ image path resolves.
 The requirements are the source of truth. Where a walkthrough entry and the requirements disagree,
 the requirements page wins; where a walkthrough entry records a measurement, the bench procedure
 cites it.
+
+Images referenced here and from the front page live in [`assets/`](assets/). Their size limits and
+the decision about the checked-in photographs are in `.rules/local/rules-assets.md`.

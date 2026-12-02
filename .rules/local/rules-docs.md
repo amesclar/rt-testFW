@@ -19,6 +19,9 @@ added, renamed or removed is changed here in the same pull request (SCRUM-450).
 - A requirement names the ticket that introduced or changed it, so the record shows why it says what
   it says.
 - Every relative link and image path resolves, and no page names a file that does not exist.
+- Images used by the front page or by a page under `docs/` live in `docs/assets/`, at most 500 KB and
+  2000 px on the long edge, a photograph as JPEG and a diagram as PNG (SCRUM-447; the reasoning is
+  in `.rules/local/rules-assets.md`).
 - A hardware claim cites one of: the KiCad project (`rt-testFW.kicad_pcb`, `rt-testFW.kicad_sch`),
   the annotated board photo, or a named bench observation in `docs/bench-procedure.md` or
   `docs/walkthrough.md`.
