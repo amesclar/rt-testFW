@@ -99,4 +99,5 @@ Flashing, the 5 V and 9 V divider checks and the pass criteria for each sequence
 ## Documentation
 
 [docs/README.md](docs/README.md) indexes the requirements, the bench procedure, the walkthrough and
-the references.
+the references. How to contribute, the gates and the licence are in
+[CONTRIBUTING.md](CONTRIBUTING.md); the repository is MIT-licensed.
