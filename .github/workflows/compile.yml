@@ -1,0 +1,30 @@
+name: Compile
+
+on:
+  pull_request:
+    branches: [develop, master]
+  push:
+    branches: [master]
+
+jobs:
+  compile:
+    name: compile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # The CLI is pinned too: a profile pins the core and the libraries, not the
+      # program that reads it.
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: 1.6.0
+      # A src/version.h left in the tree must agree with VERSION; the next step
+      # then regenerates it, so the banner always carries VERSION.
+      - name: Check VERSION against the generated header
+        run: make version-check
+      - name: Build the sketch at the pinned toolchain
+        run: make build
+      - name: Show what was installed
+        run: |
+          arduino-cli version
+          arduino-cli core list
+          arduino-cli lib list

@@ -1,0 +1,14 @@
+# The toolchain this sketch is built with, and the only place its versions are
+# written. `arduino-cli compile --profile uno .` installs exactly these pins into
+# an empty arduino-cli data directory and then compiles the sketch, so a fresh
+# runner needs nothing cached and a version bump is a one-line change here.
+profiles:
+  uno:
+    fqbn: arduino:avr:uno
+    platforms:
+      - platform: arduino:avr (1.8.8)
+    libraries:
+      - TM1637 (1.2.0)
+
+# Used by a plain `arduino-cli compile .` in this directory.
+default_profile: uno

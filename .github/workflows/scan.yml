@@ -1,0 +1,32 @@
+name: Scan
+
+# Code scanning for the C++ this repository actually carries. The attempt: CodeQL's c-cpp extractor in
+# manual build mode, with the build being the same `make build` the compile gate runs, so the database is
+# extracted from this tree's own sources and the toolchain sketch.yaml pins.
+on:
+  pull_request:
+    branches: [develop, master]
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+  # Required to upload the SARIF analysis to code scanning.
+  security-events: write
+
+jobs:
+  codeql:
+    name: codeql
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: 1.6.0
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: c-cpp
+          build-mode: manual
+      - name: Build the sketch at the pinned toolchain
+        run: make build
+      - uses: github/codeql-action/analyze@v4

@@ -1,0 +1,32 @@
+# Reviewers GitHub requests automatically.
+#
+# The owner reviews both halves of this repository: the hardware (the KiCad
+# project and its footprint library) and the software that drives it, plus the
+# rules and workflows that gate them. GitHub reads the last matching pattern,
+# so the specific paths below win over the catch-all.
+
+*                            @amesclar
+
+# Software
+/rt-testFW.ino               @amesclar
+/src/                        @amesclar
+/tests/                      @amesclar
+/scripts/                    @amesclar
+/Makefile                    @amesclar
+/sketch.yaml                 @amesclar
+/VERSION                     @amesclar
+
+# Hardware
+/rt-testFW.kicad_pcb         @amesclar
+/rt-testFW.kicad_sch         @amesclar
+/rt-testFW.kicad_pro         @amesclar
+/rt-testFW.kicad_prl         @amesclar
+/KiCad-Library.pretty/       @amesclar
+
+# Rules, workflows and the documents that explain them
+/.rules/                     @amesclar
+/.github/                    @amesclar
+/CONTRIBUTING.md             @amesclar
+/LICENSE                     @amesclar
+/README.md                   @amesclar
+/docs/                       @amesclar
