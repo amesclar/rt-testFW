@@ -7,6 +7,7 @@
 #include "src/divider.h"
 #include "src/junit.h"
 #include "src/mmss.h"
+#include "src/version.h"
 
 // ==========================================
 // Configuration & Pin Definitions
@@ -96,7 +97,8 @@ void setup() {
   display.setBrightness(0x0f); // Maximum brightness
   updateDisplay(0);
 
-  Serial.println(F("Regatta Timer Test Framework Ready"));
+  Serial.print(F("Regatta Timer Test Framework Ready v"));
+  Serial.println(F(RT_TESTFW_VERSION));
 }
 
 // ==========================================

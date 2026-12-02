@@ -30,17 +30,18 @@ gates in `.rules/stack.md` say nothing about any of this.
 ## Flash the sketch
 
 ```bash
-arduino-cli compile --profile uno .
+make build
 arduino-cli upload --profile uno -p /dev/ttyACM0 .
 ```
 
-The profile in `sketch.yaml` pins the core and the libraries; the upload uses the same profile. On a
-board that enumerates as something other than `/dev/ttyACM0`, use the port it reports.
+`make build` regenerates `src/version.h` from `VERSION` and compiles at the profile `sketch.yaml`
+pins; `arduino-cli upload` does not compile, so it uploads what that build produced. On a board that
+enumerates as something other than `/dev/ttyACM0`, use the port it reports.
 
 ## Read a run
 
 Open the serial port at 115200 baud. After reset the sketch prints
-`Regatta Timer Test Framework Ready` and shows `00:00`. Press the test-initiator button (D6), or send
+`Regatta Timer Test Framework Ready v0.1.0` and shows `00:00`. Press the test-initiator button (D6), or send
 `s`, to start a cycle; send `d` to toggle `A0 Raw: <n>` every 250 ms. The XML records are the lines
 that begin with `<`; the ready banner and the raw lines are not XML.
 
@@ -49,6 +50,8 @@ that begin with `<`; the ready banner and the raw lines are not XML.
 ### Power-on
 
 - The display shows `00:00`, the horn is silent, and the ready line appears once.
+- The ready line carries the version in `VERSION` (`v0.1.0` today) - the same string CI's version
+  check accepted. A banner with a different number is a stale `src/version.h`; run `make build`.
 - No `TestStart` record appears until the initiator is pressed or `s` is sent.
 
 ### Divider check: 5 V stimulus
