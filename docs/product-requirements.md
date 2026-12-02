@@ -35,7 +35,7 @@ What it proves, one line each:
 | Display CLK | D3 | `J5-CLK-DIO1` pad 1, net `Net-(A1-D3)` in `rt-testFW.kicad_pcb` |
 | Display DIO | D5 | `J5-CLK-DIO1` pad 2, net `Net-(A1-D5)` in `rt-testFW.kicad_pcb` |
 | Display supply | +5V, GND | `J5-TM1367+5-GND1` pads 1 and 2 in `rt-testFW.kicad_pcb` |
-| Horn voltage tap | A0 | annotated board photo, `images/circuitBoardProto.png`; A0 is unconnected on the KiCad PCB |
+| Horn voltage tap | A0 | annotated board photo, `docs/assets/circuitBoardProto.jpg`; A0 is unconnected on the KiCad PCB |
 | Horn input | divider | R1 = 10k, R2 = 5.1k on the protoshield, photo and bench observations above |
 | Indicator LED | D4 | `R1` = 1k and `LED1`, net `Net-(A1-D4)`; not driven by the sketch |
 

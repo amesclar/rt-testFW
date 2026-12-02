@@ -9,7 +9,7 @@ gates in `.rules/stack.md` say nothing about any of this.
 
 - An Arduino Uno with the test shield: four 2-pin leads to the timer's 1, 2, 3 and 5 minute buttons,
   a TM1637 display, the test-initiator button, and the divider with the A0 tap. The annotated board
-  photo is `images/circuitBoardProto.png`.
+  photo is `docs/assets/circuitBoardProto.jpg`.
 - The Sailing Regatta Timer (the SUT) with its 12 V supply and horn.
 - A 5 V source (the Uno's own 5V pin is enough) and a 9 V battery for the two stimulus checks.
 - A digital multimeter.
