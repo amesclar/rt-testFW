@@ -264,6 +264,26 @@ workflow on a runner with no board attached can be one.
 - A library bump is its own pull request, with the compile output that proves the sketch still builds.
 
 ---
+<!-- from .rules/local/jira.md -->
+
+# Jira writes in this repository
+
+- **Every write goes through the agent's own account.** Issue, comment, transition, link, attachment,
+  estimate and resolution all use `python scripts/jira_agent.py` (`create`, `comment`, `transition`,
+  `set`, `link`, `attach`, `myself`), so the history shows what the agent did. Do not write through the
+  Jira integration, which acts as the human account.
+- **Screenshots and logs** are attached with `attach <KEY> --file <path> [--name <name>]`, so evidence goes
+  through the same path as the report.
+- **Reads** (search, get issue, permissions) may keep using the integration tools.
+- **Credentials:** the token is read from `FREEBUFF_JIRA_KEY`, or from the variable `--key-variable` names,
+  and is never written to the repository, a command line, a log or a ticket. A non-interactive shell does
+  not read the profile, so run the script through `zsh -ic`.
+- **The script is a pinned copy, not code of this repository.** `tools.lock` names the `repo-tools` tag and
+  the sha256, and `.github/workflows/tools-pin.yml` refetches the tagged file and fails when the tag or the
+  copy drifts. An upgrade is a bump of the tag in `tools.lock` with a refreshed copy, in a pull request of
+  its own; never edit `scripts/jira_agent.py` here.
+
+---
 <!-- from .rules/local/rules-assets.md -->
 
 # The checked-in images, and what happens to them
@@ -364,6 +384,7 @@ added, renamed or removed is changed here in the same pull request (SCRUM-450).
 | `docs/security.md` | The scanning and protection record: what runs, what was enabled before it, the day that was checked, and the gaps. |
 | `docs/releases/0.1.0.md` | The release notes, one page per released version named for it: features, fixes, performance and rules, the artefact and the pins that rebuild it, and which parts CI verifies against which the bench procedure does (SCRUM-454). |
 | `docs/releases/0.1.1.md` | The patch notes for 0.1.1: the branch-pages correction 0.1.0 could not carry, the artefact and pins unchanged, and what CI proves against what the bench proves (SCRUM-505). |
+| `docs/releases/0.1.2.md` | The patch notes for 0.1.2: the pinned `jira_agent`, `tools.lock` and the `tools-pin` check, the artefact and pins unchanged, and what CI proves against what the bench proves (SCRUM-562). |
 
 ## Requirements
 

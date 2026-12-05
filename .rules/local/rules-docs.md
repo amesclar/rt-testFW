@@ -14,6 +14,7 @@ added, renamed or removed is changed here in the same pull request (SCRUM-450).
 | `docs/security.md` | The scanning and protection record: what runs, what was enabled before it, the day that was checked, and the gaps. |
 | `docs/releases/0.1.0.md` | The release notes, one page per released version named for it: features, fixes, performance and rules, the artefact and the pins that rebuild it, and which parts CI verifies against which the bench procedure does (SCRUM-454). |
 | `docs/releases/0.1.1.md` | The patch notes for 0.1.1: the branch-pages correction 0.1.0 could not carry, the artefact and pins unchanged, and what CI proves against what the bench proves (SCRUM-505). |
+| `docs/releases/0.1.2.md` | The patch notes for 0.1.2: the pinned `jira_agent`, `tools.lock` and the `tools-pin` check, the artefact and pins unchanged, and what CI proves against what the bench proves (SCRUM-562). |
 
 ## Requirements
 
