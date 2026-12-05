@@ -94,7 +94,7 @@ What it proves, one line each:
 
 - The longest record is a TestStart line of about 105 characters; `kJunitLineMax` is 128 and a
   writer returns a negative value rather than truncating.
-- Plain text also appears on the stream: `Regatta Timer Test Framework Ready v0.1.1` once after setup,
+- Plain text also appears on the stream: `Regatta Timer Test Framework Ready v0.1.2` once after setup,
   `--- Raw Debug ON ---` and `--- Raw Debug OFF ---`, and `A0 Raw: <n>` every 250 ms while raw debug
   is on.
 - The banner's version is not written in the sketch: it comes from `VERSION` through the generated
